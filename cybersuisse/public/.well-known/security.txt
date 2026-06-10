@@ -1,11 +1,10 @@
-Contact: mailto:security@cybersuisse.com
-Contact: https://cybersuisse.com/contact
+Contact: mailto:security@cybersuisse.ch
+Contact: https://cybersuisse.ch/contact
 Expires: 2026-12-31T23:59:59.000Z
-Encryption: https://keybase.io/cybersuisse/pgp_keys.asc
 Preferred-Languages: fr, en, de
-Canonical: https://cybersuisse.com/.well-known/security.txt
-Policy: https://cybersuisse.com/contact
-Acknowledgments: https://cybersuisse.com/contact
+Canonical: https://cybersuisse.ch/.well-known/security.txt
+Policy: https://cybersuisse.ch/contact
+Acknowledgments: https://cybersuisse.ch/contact
 
 # CyberSuisse - Divulgation Responsable de Vulnérabilités
 #

@@ -4,12 +4,15 @@ import { defineConfig } from "vite";
 const buildCspHeader = (isDev: boolean) => {
   const scriptSrc = [
     "'self'",
-    "'unsafe-inline'",
-    "'unsafe-eval'",
     'https://www.googletagmanager.com',
     'https://www.google-analytics.com',
     'https://analytics.cybersuisse.ch'
   ]
+
+  // Dev only: Vite/React-SWC inject an inline refresh preamble and may eval.
+  if (isDev) {
+    scriptSrc.push("'unsafe-inline'", "'unsafe-eval'")
+  }
 
   const styleSrc = [
     "'self'",
@@ -42,7 +45,9 @@ const buildCspHeader = (isDev: boolean) => {
     `font-src ${fontSrc.join(' ')}`,
     `connect-src ${connectSrc.join(' ')}`,
     "frame-ancestors 'none'",
-    "base-uri 'self'"
+    "base-uri 'self'",
+    "object-src 'none'",
+    "form-action 'self'"
   ]
 
   return directives.join('; ')
@@ -58,7 +63,7 @@ const securityHeaders = (isDev: boolean) => {
       server.middlewares.use('/', (req: any, res: any, next: any) => {
         res.setHeader('X-Content-Type-Options', 'nosniff')
         res.setHeader('X-Frame-Options', 'DENY')
-        res.setHeader('X-XSS-Protection', '1; mode=block')
+        res.setHeader('X-XSS-Protection', '0')
         res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
         res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
         res.setHeader('Content-Security-Policy', csp)
@@ -87,7 +92,7 @@ export default defineConfig(({ command }) => {
       headers: {
         'X-Content-Type-Options': 'nosniff',
         'X-Frame-Options': 'DENY',
-        'X-XSS-Protection': '1; mode=block',
+        'X-XSS-Protection': '0',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
         'Content-Security-Policy': buildCspHeader(false)

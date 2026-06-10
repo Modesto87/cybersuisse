@@ -54,7 +54,12 @@ i18next is configured French-only (`src/i18n.ts`, `supportedLngs: ['fr']`). All 
 
 ### Security headers
 
-`vite.config.ts` builds the CSP and other security headers for both dev and preview servers (dev additionally allows `ws:`/`wss:` for HMR). If you add an external script, font, or API origin, you must add it to the relevant CSP directive there or it will be blocked. Keep `frame-ancestors 'none'` and the other hardening headers intact.
+The CSP lives in **three places** that must be kept in sync when adding an external script, font, or API origin:
+1. `vite.config.ts` — header for dev and preview servers (dev additionally allows `ws:`/`wss:` for HMR and `'unsafe-inline'`/`'unsafe-eval'` for the React refresh preamble; preview/production gets the strict policy).
+2. `public/.htaccess` — the authoritative production header (Apache hosting).
+3. `index.html` meta tag — permissive fallback; when both header and meta CSP are present, browsers enforce the intersection, so the header stays authoritative.
+
+Production `script-src` has **no `'unsafe-inline'`** — never add inline `<script>` blocks to `index.html` (JSON-LD `application/ld+json` is fine, it's inert). The consent-gated analytics loader lives in `public/js/consent-loader.js` for this reason. Keep `frame-ancestors 'none'` and the other hardening headers intact.
 
 ## Design system
 
